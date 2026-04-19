@@ -1,0 +1,64 @@
+{
+  "_description": "物流计价模板定义 - 定义不同的价格计算方式",
+  "version": "1.0",
+  "templates": [
+    {
+      "id": "tiered_by_weight",
+      "name": "阶梯重量计价",
+      "description": "按重量段划分，每段一个固定价格。例如：0-1kg 2元，1-3kg 3元，3-5kg 5元",
+      "calculation_logic": "根据实际重量找到对应的重量段，返回该段的固定价格。重量取整方式由weight_tiers中的rounding_rules定义。",
+      "params": {
+        "weight_ranges": {
+          "type": "array",
+          "description": "重量段定义列表",
+          "items": {
+            "min": {"type": "number", "description": "最小重量（含）"},
+            "max": {"type": "number", "description": "最大重量（含）"},
+            "unit": {"type": "string", "default": "kg"}
+          }
+        }
+      },
+      "examples": [
+        "4.5kg落在3-5kg段，使用3-5kg的价格"
+      ]
+    },
+    {
+      "id": "first_additional",
+      "name": "首重续重计价",
+      "description": "首重固定价格 + 续重每公斤价格。例如：首重1kg 3元，续重1元/kg，则4kg = 3 + 3×1 = 6元",
+      "calculation_logic": "首重价格 + (ceil(实际重量) - 首重) × 续重单价",
+      "params": {
+        "first_weight": {"type": "number", "default": 1, "unit": "kg", "description": "首重重量"},
+        "first_weight_price": {"type": "number", "description": "首重价格"},
+        "additional_price_per_kg": {"type": "number", "description": "续重每公斤价格"}
+      },
+      "examples": [
+        "4kg = 首重3元 + 3kg续重×1元 = 6元"
+      ]
+    },
+    {
+      "id": "pure_weight",
+      "name": "纯重量计价",
+      "description": "每公斤统一价格，按取整后的重量计算",
+      "calculation_logic": "取整(实际重量, 取整单位) × 每公斤价格",
+      "params": {
+        "price_per_kg": {"type": "number", "description": "每公斤价格"},
+        "rounding_method": {"type": "enum", "values": ["ceil", "floor", "round"], "default": "ceil", "description": "取整方式：ceil向上取整/floor向下取整/round四舍五入"},
+        "rounding_unit": {"type": "number", "default": 1, "unit": "kg", "description": "取整单位"}
+      },
+      "examples": [
+        "4.5kg按5kg计算，5kg × 2元/kg = 10元"
+      ]
+    },
+    {
+      "id": "mixed",
+      "name": "混合计价",
+      "description": "支持不同分区使用不同计价方式，最灵活",
+      "calculation_logic": "每个zone独立配置计价方式和参数",
+      "params": {},
+      "examples": [
+        "分区A用阶梯价，分区B用首重续重"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "_description": "报价记录模板 - 复制此文件并填写具体价格信息",
+  "_note": "此文件为示例模板，不应直接修改",
+  "_instructions": "zone_prices是核心，需要将物流商的省份分组映射到标准省份",
+  
+  "price_id": "{provider_id}_{生效日期}_{版本}",
+  "provider_id": "{物流商ID}",
+  "price_version": "YYYY-MM",
+  "effective_date": "YYYY-MM-DD",
+  "expiry_date": null,
+  "status": "active",
+  
+  "template_id": "tiered_by_weight|first_additional|pure_weight|mixed",
+  "description": "{价格方案描述}",
+  
+  "zone_prices": [
+    {
+      "_description": "一个分区示例 - 按省份分组",
+      "zone_id": "zone_1",
+      "zone_name": "{分区名称，如：华东一区}",
+      "provinces": ["省份1", "省份2", "省份3"],
+      
+      "weight_tiers": [
+        {
+          "tier_id": "tier_1",
+          "weight_min": 0,
+          "weight_max": 3,
+          "unit": "kg",
+          "price": 2.6,
+          "calculation_method": "fixed",
+          "notes": "{特殊说明，如：1-3kg统一价}",
+          "rounding_rules": {
+            "default": "ceil",
+            "exceptions": [
+              {"condition": "weight <= 1.1", "treat_as": 1, "note": "1.1kg按1kg计"}
+            ]
+          }
+        },
+        {
+          "tier_id": "tier_2",
+          "weight_min": 3,
+          "weight_max": 5,
+          "unit": "kg",
+          "price": 3.6,
+          "calculation_method": "fixed"
+        }
+      ]
+    }
+  ],
+  
+  "special_rules": [
+    {
+      "_description": "特殊规则示例 - 根据业务场景自定义",
+      "rule_type": "volume_requirement|audit_risk|weight_rounding|province_surcharge|seasonal_surcharge",
+      "description": "{规则描述}",
+      "config": {}
+    }
+  ],
+  
+  "source": {
+    "type": "conversation|excel|pdf|image",
+    "date": "YYYY-MM-DD",
+    "contact": "{报价人}",
+    "channel": "微信|电话|邮件",
+    "reference_file": "{原始文件路径}",
+    "raw_content": "{原始报价内容摘要}"
+  },
+  
+  "created_by": "agent",
+  "created_at": "YYYY-MM-DD",
+  "notes": "{其他备注}"
+}

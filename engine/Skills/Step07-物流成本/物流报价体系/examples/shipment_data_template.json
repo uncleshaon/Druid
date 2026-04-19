@@ -1,0 +1,30 @@
+{
+  "_description": "发货数据模板 - 用于价格对比",
+  "_usage": "提供省份、重量、数量，Agent可以对比不同物流商的价格",
+  
+  "shipments": [
+    {
+      "province": "{省份名称}",
+      "weight": 2.5,
+      "count": 100,
+      "_note": "count表示此规格的发货数量"
+    },
+    {
+      "province": "{省份名称}",
+      "weight": 4.0,
+      "count": 50
+    }
+  ],
+  
+  "_output_example": {
+    "description": "Agent处理后会输出各物流商的总成本对比",
+    "comparison": [
+      {
+        "provider_id": "{物流商ID}",
+        "provider_name": "{物流商名称}",
+        "total_cost": 1234.5,
+        "breakdown": []
+      }
+    ]
+  }
+}

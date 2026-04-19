@@ -1,0 +1,83 @@
+{
+  "_description": "结算费用类型定义模板 - 根据实际业务场景逐步补充",
+  "_instructions": "每识别一种新的费用类型，添加到此表中",
+  "version": "1.0",
+  
+  "fee_types": [
+    {
+      "code": "BASE",
+      "name": "基础运费",
+      "description": "按重量/分区计算的主要费用",
+      "category": "主要费用",
+      "identification": {
+        "keywords": ["运费", "基础", "重量"],
+        "column_names": ["运费", "金额", "价格"]
+      },
+      "status": "已支持"
+    },
+    {
+      "code": "JUMP",
+      "name": "跳称调整",
+      "description": "重量测量差异导致的调整",
+      "category": "调整项",
+      "identification": {
+        "keywords": ["跳称", "称重", "差异"],
+        "column_names": ["跳称", "称重调整"],
+        "sign": "可正可负"
+      },
+      "status": "待定义"
+    },
+    {
+      "code": "RETURN",
+      "name": "退改件费用",
+      "description": "退回或改地址产生的费用",
+      "category": "异常费用",
+      "identification": {
+        "keywords": ["退", "改", "退回", "改地址"],
+        "column_names": ["退改件", "退回"]
+      },
+      "status": "待定义"
+    },
+    {
+      "code": "SHORT",
+      "name": "短驳费",
+      "description": "从仓库到物流网点的运输费",
+      "category": "运输费用",
+      "identification": {
+        "keywords": ["短驳", "运输", "提货"],
+        "column_names": ["短驳"],
+        "calculation_basis": "通常按吨计费"
+      },
+      "status": "待定义"
+    },
+    {
+      "code": "CLAIM",
+      "name": "赔付",
+      "description": "问题件/丢件赔付",
+      "category": "异常费用",
+      "identification": {
+        "keywords": ["赔付", "理赔", "问题件"],
+        "column_names": ["赔付", "理赔", "问题件"],
+        "sign": "通常为负（从账单扣减）"
+      },
+      "status": "待定义"
+    },
+    {
+      "_template": {
+        "code": "SURCHARGE_{TYPE}",
+        "name": "{附加费名称}",
+        "description": "{附加费说明}",
+        "category": "附加费",
+        "identification": {
+          "keywords": [],
+          "column_names": []
+        },
+        "calculation": {
+          "method": "fixed_addition|percentage|per_kg",
+          "amount": 0
+        },
+        "status": "待识别"
+      }
+    }
+  ]
+}

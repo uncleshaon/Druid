@@ -1,0 +1,7 @@
+# Druid 运行时产物（不应提交到版本控制）
+workspace/LOG/
+.env_checked
+engine/Skills/*/结论文档.md
+*.session_lock
+.DS_Store
+**/.DS_Store

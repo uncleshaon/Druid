@@ -1,0 +1,63 @@
+{
+  "shop_name": "（用户店铺名）",
+  "warehouse_provider_mapping": {
+    "地区A圆通": {
+      "provider_id": "area_a_yuantong",
+      "provider_name": "物流服务商-地区A圆通",
+      "mode": "入仓",
+      "short_haul_fee_per_ton": 60
+    },
+    "仓储服务商B": {
+      "provider_id": "warehouse_b_yuantong",
+      "provider_name": "物流服务商-仓储服务商B圆通",
+      "mode": "直取",
+      "short_haul_fee_per_ton": 0
+    },
+    "地区C申通": {
+      "provider_id": "area_c_shentong",
+      "provider_name": "物流服务商-地区C申通",
+      "mode": "入仓",
+      "short_haul_fee_per_ton": 60
+    }
+  },
+  "bill_sources": {
+    "area_a_yuantong": {
+      "file": "（圆通账单文件名.xlsx）",
+      "sheet": "（大件明细sheet名）",
+      "waybill_col": "运单号码",
+      "amount_col": "合计",
+      "weight_col": "计费重量（kg）",
+      "province_col": "计费省份",
+      "jump_weight_sheet": "（跳称sheet名）",
+      "problem_sheet": "（问题件sheet名）"
+    },
+    "warehouse_b_yuantong": {
+      "file": "（服务商账单文件名.xlsx）",
+      "sheet": "（圆通sheet名）",
+      "waybill_col": "运单号",
+      "amount_col": " 小计 ",
+      "weight_col": "重量kg",
+      "province_col": "省份"
+    },
+    "area_c_shentong": {
+      "file": "（服务商账单文件名.xlsx）",
+      "sheet": "（申通sheet名）",
+      "waybill_col": "运单号",
+      "amount_col": " 小计 ",
+      "weight_col": "结算重量",
+      "province_col": "目的省份"
+    }
+  },
+  "short_haul_bill": {
+    "file": "（服务商账单文件名.xlsx）",
+    "sheet": "（短驳sheet名）",
+    "warehouse_col": "仓库",
+    "unit_price_col": "单价",
+    "weight_col": "吨数",
+    "amount_col": "金额"
+  },
+  "weight_discrepancy_settings": {
+    "enable_detection": true,
+    "threshold": 1.5
+  }
+}

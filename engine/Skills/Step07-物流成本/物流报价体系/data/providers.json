@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "description": "物流服务商档案 — Druid首次运行时通过对话采集用户的服务商信息并填充此文件",
+  "providers": [],
+  "_template": {
+    "id": "provider_unique_id",
+    "name": "服务商名称",
+    "warehouses": ["仓库名称（与ERP中一致）"],
+    "couriers": ["快递公司名称（与ERP中一致）"],
+    "mode": "direct_pickup 或 warehouse_in",
+    "has_short_haul": false,
+    "short_haul_rate_per_ton": null,
+    "notes": "备注"
+  },
+  "_field_descriptions": {
+    "id": "唯一标识符，建议格式: {公司}_{网点}",
+    "name": "服务商的显示名称",
+    "warehouses": "该服务商关联的仓库名称列表，必须与ERP系统中的仓库名一致",
+    "couriers": "该服务商使用的快递公司列表，必须与ERP系统中的快递公司名一致",
+    "mode": "合作模式: direct_pickup(直取/上门取件) 或 warehouse_in(入仓/送货到仓)",
+    "has_short_haul": "是否有短驳费（入仓模式才可能有）",
+    "short_haul_rate_per_ton": "短驳费单价（元/吨），仅 has_short_haul=true 时有效",
+    "notes": "任意备注信息"
+  }
+}
